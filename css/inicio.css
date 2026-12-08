@@ -36,14 +36,6 @@ header {
 .menu { display: flex; gap: 28px; align-items: center; }
 .menu a { text-decoration: none; color: var(--texto-suave); font-weight: 500; font-size: 15px; }
 .menu a:hover { color: var(--texto); }
-.botao {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: var(--amarelo); color: var(--grafite) !important;
-  font-weight: 800; text-decoration: none;
-  padding: 12px 20px; border-radius: 10px;
-  transition: background .15s, transform .15s;
-}
-.botao:hover { background: var(--amarelo-escuro); transform: translateY(-1px); }
 .botao-secundario {
   display: inline-flex; align-items: center; gap: 8px;
   color: var(--texto); font-weight: 700; text-decoration: none;
@@ -150,23 +142,6 @@ section { padding: 96px 0; }
 .diferencial-numero { font-family: "JetBrains Mono", monospace; font-size: 26px; font-weight: 700; color: var(--amarelo); line-height: 1.1; }
 .diferencial h3 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
 .diferencial p { color: var(--texto-suave); }
-
-/* Chamada final */
-.chamada {
-  background: var(--amarelo); color: var(--grafite);
-  border-radius: 22px; padding: 64px 56px;
-  display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center;
-}
-.chamada h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.05; font-weight: 900; letter-spacing: -.025em; }
-.chamada p { font-size: 18px; margin-top: 14px; color: #3b3317; }
-.chamada-contato { display: flex; flex-direction: column; gap: 12px; }
-.chamada-contato a {
-  background: var(--grafite); color: var(--texto); text-decoration: none;
-  padding: 16px 20px; border-radius: 12px; font-weight: 700;
-  display: flex; justify-content: space-between; align-items: center;
-}
-.chamada-contato a:hover { background: #000; }
-.chamada-contato small { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--amarelo); display: block; }
 
 /* Rodapé */
 footer { border-top: 1px solid var(--linha); padding: 36px 0 48px; color: var(--texto-suave); font-size: 14px; }

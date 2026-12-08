@@ -5,13 +5,12 @@
 
 /* Página inicial: tablet */
 @media (max-width: 900px) {
-  .menu a:not(.botao) { display: none; }
+  .menu a { display: none; }
   .abertura { padding: 56px 0 72px; }
-  .abertura-grade, .chamada { grid-template-columns: 1fr; }
+  .abertura-grade { grid-template-columns: 1fr; }
   .celular { transform: none; }
   .dores { grid-template-columns: 1fr; }
   .etapas, .diferenciais, .recursos { grid-template-columns: 1fr 1fr; }
-  .chamada { padding: 44px 28px; }
   section { padding: 72px 0; }
 }
 
