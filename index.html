@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatBot Oficinas · Atendimento automático no WhatsApp para mecânicas e borracharias</title>
+  <meta name="description" content="Assistente de WhatsApp para oficinas mecânicas e borracharias: responde clientes 24h, agenda horários, envia orçamentos em PDF com a sua marca e lembra o cliente do serviço." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --grafite: #16181b;
+      --grafite-claro: #202327;
+      --linha: #2f3338;
+      --texto: #e9e7e2;
+      --texto-suave: #a3a39d;
+      --amarelo: #ffc21a;
+      --amarelo-escuro: #d99f00;
+      --verde-conversa: #1f3d33;
+      --papel: #f3f0e8;
+      --tinta: #1b1c1e;
+      --raio: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Archivo", system-ui, sans-serif;
+      background: var(--grafite);
+      color: var(--texto);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .container { width: min(1120px, 100% - 40px); margin-inline: auto; }
+    .rotulo {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--amarelo);
+    }
+
+    /* Faixa de sinalização */
+    .faixa-sinalizacao {
+      height: 10px;
+      background: repeating-linear-gradient(-45deg, var(--amarelo) 0 16px, var(--grafite) 16px 32px);
+    }
+
+    /* Cabeçalho */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(22, 24, 27, .92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--linha);
+    }
+    .cabecalho { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .marca { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 19px; text-decoration: none; letter-spacing: -.01em; }
+    .marca-icone {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: var(--amarelo); color: var(--grafite);
+      display: grid; place-items: center;
+    }
+    .menu { display: flex; gap: 28px; align-items: center; }
+    .menu a { text-decoration: none; color: var(--texto-suave); font-weight: 500; font-size: 15px; }
+    .menu a:hover { color: var(--texto); }
+    .botao {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--amarelo); color: var(--grafite) !important;
+      font-weight: 800; text-decoration: none;
+      padding: 12px 20px; border-radius: 10px;
+      transition: background .15s, transform .15s;
+    }
+    .botao:hover { background: var(--amarelo-escuro); transform: translateY(-1px); }
+    .botao-secundario {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--texto); font-weight: 700; text-decoration: none;
+      padding: 12px 20px; border-radius: 10px; border: 1px solid var(--linha);
+    }
+    .botao-secundario:hover { border-color: var(--texto-suave); }
+
+    /* Abertura */
+    .abertura { padding: 88px 0 96px; }
+    .abertura-grade { display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; }
+    .abertura h1 {
+      font-size: clamp(38px, 5.4vw, 64px);
+      line-height: 1.02;
+      font-weight: 900;
+      letter-spacing: -.03em;
+      margin: 18px 0 22px;
+    }
+    .abertura h1 em { font-style: normal; color: var(--amarelo); }
+    .abertura p.subtitulo { font-size: 19px; color: var(--texto-suave); max-width: 540px; }
+    .abertura-acoes { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+    .selos { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 34px; color: var(--texto-suave); font-size: 14px; }
+    .selos span::before { content: "✓ "; color: var(--amarelo); font-weight: 800; }
+
+    /* Celular com conversa */
+    .celular {
+      background: #0d0e10;
+      border: 1px solid var(--linha);
+      border-radius: 34px;
+      padding: 14px;
+      box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 0 6px #1c1e21;
+      max-width: 360px; margin-inline: auto;
+      transform: rotate(1.5deg);
+    }
+    .celular-topo {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px 14px; border-bottom: 1px solid #23262a;
+    }
+    .celular-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--amarelo); color: var(--grafite);
+      display: grid; place-items: center; font-weight: 900; font-size: 14px;
+    }
+    .celular-topo strong { display: block; font-size: 14px; }
+    .celular-topo small { color: #6fcf97; font-size: 12px; }
+    .conversa { display: flex; flex-direction: column; gap: 8px; padding: 16px 6px 8px; font-size: 13.5px; }
+    .balao { max-width: 84%; padding: 9px 12px; border-radius: 12px; line-height: 1.4; }
+    .balao-cliente { align-self: flex-end; background: var(--verde-conversa); border-bottom-right-radius: 4px; }
+    .balao-bot { align-self: flex-start; background: #24272b; border-bottom-left-radius: 4px; }
+    .balao-pdf {
+      align-self: flex-start; background: #24272b; border-radius: 12px; border-bottom-left-radius: 4px;
+      padding: 10px 12px; display: flex; align-items: center; gap: 10px; max-width: 84%;
+    }
+    .balao-pdf .icone-pdf {
+      width: 34px; height: 40px; border-radius: 5px; background: #e5483d; color: #fff;
+      display: grid; place-items: center; font-size: 10px; font-weight: 800; flex-shrink: 0;
+    }
+    .balao-pdf small { color: var(--texto-suave); display: block; font-size: 11.5px; }
+    .horario { font-size: 10.5px; color: #7d7f7a; display: block; text-align: right; margin-top: 3px; }
+
+    /* Seções */
+    section { padding: 96px 0; }
+    .secao-titulo { max-width: 680px; margin-bottom: 52px; }
+    .secao-titulo h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.08; font-weight: 900; letter-spacing: -.025em; margin-top: 14px; }
+    .secao-titulo p { color: var(--texto-suave); font-size: 18px; margin-top: 16px; }
+
+    /* Problema */
+    .problema { background: var(--papel); color: var(--tinta); }
+    .problema .rotulo { color: #a26f00; }
+    .problema .secao-titulo p { color: #55565a; }
+    .dores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .dor { border-top: 3px solid var(--tinta); padding-top: 20px; }
+    .dor h3 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+    .dor p { color: #55565a; }
+
+    /* Como funciona */
+    .etapas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: etapa; }
+    .etapa {
+      background: var(--grafite-claro); border: 1px solid var(--linha); border-radius: var(--raio);
+      padding: 26px 22px; position: relative;
+    }
+    .etapa::before {
+      counter-increment: etapa; content: "0" counter(etapa);
+      font-family: "JetBrains Mono", monospace; font-weight: 700; color: var(--amarelo);
+      font-size: 14px; display: block; margin-bottom: 18px;
+    }
+    .etapa h3 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
+    .etapa p { color: var(--texto-suave); font-size: 15px; }
+
+    /* Recursos */
+    .recursos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--linha); border: 1px solid var(--linha); border-radius: var(--raio); overflow: hidden; }
+    .recurso { background: var(--grafite); padding: 32px 28px; }
+    .recurso-icone {
+      width: 44px; height: 44px; border-radius: 11px; border: 1px solid var(--linha);
+      display: grid; place-items: center; color: var(--amarelo); margin-bottom: 20px;
+    }
+    .recurso h3 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
+    .recurso p { color: var(--texto-suave); font-size: 15px; }
+
+    /* Diferenciais */
+    .diferenciais-secao { background: var(--grafite-claro); border-block: 1px solid var(--linha); }
+    .diferenciais { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 48px; }
+    .diferencial { display: grid; grid-template-columns: 56px 1fr; gap: 18px; padding: 24px 0; border-bottom: 1px dashed var(--linha); }
+    .diferencial-numero { font-family: "JetBrains Mono", monospace; font-size: 26px; font-weight: 700; color: var(--amarelo); line-height: 1.1; }
+    .diferencial h3 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+    .diferencial p { color: var(--texto-suave); }
+
+    /* Chamada final */
+    .chamada {
+      background: var(--amarelo); color: var(--grafite);
+      border-radius: 22px; padding: 64px 56px;
+      display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center;
+    }
+    .chamada h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.05; font-weight: 900; letter-spacing: -.025em; }
+    .chamada p { font-size: 18px; margin-top: 14px; color: #3b3317; }
+    .chamada-contato { display: flex; flex-direction: column; gap: 12px; }
+    .chamada-contato a {
+      background: var(--grafite); color: var(--texto); text-decoration: none;
+      padding: 16px 20px; border-radius: 12px; font-weight: 700;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .chamada-contato a:hover { background: #000; }
+    .chamada-contato small { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--amarelo); display: block; }
+
+    /* Rodapé */
+    footer { border-top: 1px solid var(--linha); padding: 36px 0 48px; color: var(--texto-suave); font-size: 14px; }
+    .rodape { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .rodape a { color: var(--texto-suave); }
+
+    @media (max-width: 900px) {
+      .menu a:not(.botao) { display: none; }
+      .abertura { padding: 56px 0 72px; }
+      .abertura-grade, .chamada { grid-template-columns: 1fr; }
+      .celular { transform: none; }
+      .dores { grid-template-columns: 1fr; }
+      .etapas, .diferenciais, .recursos { grid-template-columns: 1fr 1fr; }
+      .chamada { padding: 44px 28px; }
+      section { padding: 72px 0; }
+    }
+    @media (max-width: 560px) {
+      .etapas, .diferenciais, .recursos { grid-template-columns: 1fr; }
+      .abertura p.subtitulo { font-size: 17px; }
+      .recurso { padding: 26px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="faixa-sinalizacao"></div>
+
+  <header>
+    <div class="container cabecalho">
+      <a href="#" class="marca">
+        <span class="marca-icone" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>
+        </span>
+        ChatBot Oficinas
+      </a>
+      <nav class="menu">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#diferenciais">Diferenciais</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Abertura -->
+    <section class="abertura">
+      <div class="container abertura-grade">
+        <div>
+          <span class="rotulo">Atendimento automático no WhatsApp</span>
+          <h1>Sua oficina atende no WhatsApp <em>enquanto você está debaixo do carro.</em></h1>
+          <p class="subtitulo">
+            O ChatBot Oficinas responde clientes, agenda horários e envia orçamentos em PDF com a marca da sua oficina,
+            tudo pelo número de WhatsApp que seus clientes já conhecem.
+          </p>
+          <div class="abertura-acoes">
+            <a href="#contato" class="botao">Quero conhecer</a>
+            <a href="#como-funciona" class="botao-secundario">Ver como funciona ↓</a>
+          </div>
+          <div class="selos">
+            <span>API oficial do WhatsApp</span>
+            <span>Feito para mecânicas e borracharias</span>
+            <span>Sem instalar nada</span>
+          </div>
+        </div>
+
+        <div class="celular" aria-label="Exemplo de conversa com o assistente">
+          <div class="celular-topo">
+            <div class="celular-avatar">AO</div>
+            <div>
+              <strong>Auto Mecânica da Vila</strong>
+              <small>online</small>
+            </div>
+          </div>
+          <div class="conversa">
+            <div class="balao balao-cliente">Boa tarde! Vocês fazem troca de óleo? Quanto fica?<span class="horario">14:02</span></div>
+            <div class="balao balao-bot">Boa tarde! 👋 Fazemos sim. Qual é o modelo e o ano do seu carro?<span class="horario">14:02</span></div>
+            <div class="balao balao-cliente">Gol 2015<span class="horario">14:03</span></div>
+            <div class="balao balao-bot">Perfeito! Temos horário amanhã às 9h ou às 14h. Qual fica melhor pra você?<span class="horario">14:03</span></div>
+            <div class="balao balao-cliente">9h 👍<span class="horario">14:03</span></div>
+            <div class="balao-pdf">
+              <div class="icone-pdf">PDF</div>
+              <div>Orçamento · Troca de óleo<small>Agendado para amanhã, 9h</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problema -->
+    <section class="problema">
+      <div class="container">
+        <div class="secao-titulo">
+          <span class="rotulo">O dia a dia da oficina</span>
+          <h2>Mão suja de graxa não responde mensagem.</h2>
+          <p>Quem toca uma oficina sabe: o WhatsApp não para, mas o serviço também não. E cliente sem resposta procura outra oficina.</p>
+        </div>
+        <div class="dores">
+          <div class="dor">
+            <h3>Mensagens sem resposta</h3>
+            <p>Enquanto você está no elevador ou embaixo do carro, o cliente pergunta preço, horário e endereço e fica esperando.</p>
+          </div>
+          <div class="dor">
+            <h3>Agenda no caderno</h3>
+            <p>Horário marcado de boca, anotado no papel ou esquecido. Resultado: encaixes apertados e cliente que não aparece.</p>
+          </div>
+          <div class="dor">
+            <h3>Orçamento que se perde</h3>
+            <p>Valor passado por áudio ou mensagem solta, sem registro. Na hora de fechar, ninguém lembra o que foi combinado.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Como funciona -->
+    <section id="como-funciona">
+      <div class="container">
+        <div class="secao-titulo">
+          <span class="rotulo">Como funciona</span>
+          <h2>Do “oi” do cliente ao carro no elevador, sem você parar o serviço.</h2>
+        </div>
+        <div class="etapas">
+          <div class="etapa">
+            <h3>Cliente chama</h3>
+            <p>Ele manda mensagem no WhatsApp da oficina, a qualquer hora do dia ou da noite.</p>
+          </div>
+          <div class="etapa">
+            <h3>Assistente atende</h3>
+            <p>Responde dúvidas sobre serviços, horário de funcionamento e localização, e entende o que o cliente precisa.</p>
+          </div>
+          <div class="etapa">
+            <h3>Horário marcado</h3>
+            <p>Oferece os horários livres da agenda e já registra o agendamento com o veículo e o serviço.</p>
+          </div>
+          <div class="etapa">
+            <h3>Orçamento e lembrete</h3>
+            <p>Você preenche valor e descrição, e o cliente recebe o orçamento em PDF e um lembrete antes do horário.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recursos -->
+    <section id="recursos" style="padding-top: 0;">
+      <div class="container">
+        <div class="secao-titulo">
+          <span class="rotulo">Recursos</span>
+          <h2>O que o ChatBot Oficinas faz pela sua oficina.</h2>
+        </div>
+        <div class="recursos">
+          <div class="recurso">
+            <div class="recurso-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <h3>Atendimento 24 horas</h3>
+            <p>Respostas imediatas para as perguntas de sempre, inclusive à noite, no fim de semana e no feriado.</p>
+          </div>
+          <div class="recurso">
+            <div class="recurso-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></div>
+            <h3>Agendamento automático</h3>
+            <p>O cliente escolhe entre os horários disponíveis e o agendamento já entra organizado no seu painel.</p>
+          </div>
+          <div class="recurso">
+            <div class="recurso-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14h6M9 18h4"/></svg></div>
+            <h3>Orçamento em PDF com sua marca</h3>
+            <p>Você informa valor e descrição do serviço e o cliente recebe um PDF caprichado com a logo da oficina.</p>
+          </div>
+          <div class="recurso">
+            <div class="recurso-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
+            <h3>Confirmação e lembrete</h3>
+            <p>Mensagem de confirmação no agendamento e lembrete antes do horário, para reduzir as faltas.</p>
+          </div>
+          <div class="recurso">
+            <div class="recurso-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></div>
+            <h3>Painel da oficina</h3>
+            <p>Todos os agendamentos em cards, com cliente, veículo, serviço e orçamento, num lugar só.</p>
+          </div>
+          <div class="recurso">
+            <div class="recurso-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+            <h3>Você assume quando quiser</h3>
+            <p>Caso fora do comum? O assistente passa a conversa para você, sem o cliente ficar perdido.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diferenciais -->
+    <section id="diferenciais" class="diferenciais-secao">
+      <div class="container">
+        <div class="secao-titulo">
+          <span class="rotulo">Diferenciais</span>
+          <h2>Por que o ChatBot Oficinas e não um robô genérico.</h2>
+        </div>
+        <div class="diferenciais">
+          <div class="diferencial">
+            <div class="diferencial-numero">01</div>
+            <div>
+              <h3>Feito para oficina, não adaptado</h3>
+              <p>Pensado desde o início para mecânicas e borracharias: fala de veículo, serviço, peça e prazo, não de “produtos” e “carrinho”.</p>
+            </div>
+          </div>
+          <div class="diferencial">
+            <div class="diferencial-numero">02</div>
+            <div>
+              <h3>API oficial do WhatsApp</h3>
+              <p>Usamos a plataforma oficial da Meta, sem gambiarra de QR code. Nada de risco de banimento por usar ferramenta não autorizada.</p>
+            </div>
+          </div>
+          <div class="diferencial">
+            <div class="diferencial-numero">03</div>
+            <div>
+              <h3>Orçamento com a cara da sua oficina</h3>
+              <p>O cliente recebe um PDF profissional com a sua logo, e não uma mensagem perdida no meio da conversa.</p>
+            </div>
+          </div>
+          <div class="diferencial">
+            <div class="diferencial-numero">04</div>
+            <div>
+              <h3>O mecânico continua no comando</h3>
+              <p>O assistente cuida da conversa; valores e decisões de serviço são sempre seus. Nada é prometido sem você aprovar.</p>
+            </div>
+          </div>
+          <div class="diferencial">
+            <div class="diferencial-numero">05</div>
+            <div>
+              <h3>Simples de começar</h3>
+              <p>Sem instalar programa e sem treinamento longo. A gente configura junto com você os serviços, horários e a sua logo.</p>
+            </div>
+          </div>
+          <div class="diferencial">
+            <div class="diferencial-numero">06</div>
+            <div>
+              <h3>Atendimento próximo</h3>
+              <p>Somos pequenos como você. Suporte direto com quem desenvolve o sistema, em português e sem fila de chamados.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container rodape">
+      <span>© 2026 ChatBot Oficinas · Dandara Carvalho dos Santos</span>
+      <span><a href="privacidade.html">Política de Privacidade</a></span>
+    </div>
+  </footer>
+</body>
+</html>
