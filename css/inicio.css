@@ -29,10 +29,10 @@ header {
 .cabecalho { display: flex; align-items: center; justify-content: space-between; height: 68px; }
 .marca { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 19px; text-decoration: none; letter-spacing: -.01em; }
 .marca-icone {
-  width: 34px; height: 34px; border-radius: 9px;
-  background: var(--amarelo); color: var(--grafite);
-  display: grid; place-items: center;
+  width: 40px; height: 40px; border-radius: 10px;
+  display: block;
 }
+.marca-nome { height: 24px; width: auto; display: block; }
 .menu { display: flex; gap: 28px; align-items: center; }
 .menu a { text-decoration: none; color: var(--texto-suave); font-weight: 500; font-size: 15px; }
 .menu a:hover { color: var(--texto); }
