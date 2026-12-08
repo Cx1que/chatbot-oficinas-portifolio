@@ -1,0 +1,28 @@
+/* ==========================================================================
+   Base compartilhada por todas as páginas
+   Variáveis de cor, reset, tipografia e faixa de sinalização
+   ========================================================================== */
+
+:root {
+  --grafite: #16181b;
+  --grafite-claro: #202327;
+  --linha: #2f3338;
+  --texto: #e9e7e2;
+  --texto-suave: #a3a39d;
+  --amarelo: #ffc21a;
+  --amarelo-escuro: #d99f00;
+  --verde-conversa: #1f3d33;
+  --papel: #f3f0e8;
+  --tinta: #1b1c1e;
+  --raio: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: "Archivo", system-ui, sans-serif; }
+
+/* Faixa de sinalização */
+.faixa-sinalizacao {
+  height: 10px;
+  background: repeating-linear-gradient(-45deg, var(--amarelo) 0 16px, var(--grafite) 16px 32px);
+}

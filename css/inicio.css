@@ -1,0 +1,174 @@
+/* ==========================================================================
+   Página inicial (index.html)
+   Layout para telas grandes; os ajustes de tablet e celular ficam em responsivo.css
+   ========================================================================== */
+
+body {
+  background: var(--grafite);
+  color: var(--texto);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+.container { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.rotulo {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--amarelo);
+}
+
+/* Cabeçalho */
+header {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(22, 24, 27, .92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--linha);
+}
+.cabecalho { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.marca { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 19px; text-decoration: none; letter-spacing: -.01em; }
+.marca-icone {
+  width: 34px; height: 34px; border-radius: 9px;
+  background: var(--amarelo); color: var(--grafite);
+  display: grid; place-items: center;
+}
+.menu { display: flex; gap: 28px; align-items: center; }
+.menu a { text-decoration: none; color: var(--texto-suave); font-weight: 500; font-size: 15px; }
+.menu a:hover { color: var(--texto); }
+.botao {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--amarelo); color: var(--grafite) !important;
+  font-weight: 800; text-decoration: none;
+  padding: 12px 20px; border-radius: 10px;
+  transition: background .15s, transform .15s;
+}
+.botao:hover { background: var(--amarelo-escuro); transform: translateY(-1px); }
+.botao-secundario {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--texto); font-weight: 700; text-decoration: none;
+  padding: 12px 20px; border-radius: 10px; border: 1px solid var(--linha);
+}
+.botao-secundario:hover { border-color: var(--texto-suave); }
+
+/* Abertura */
+.abertura { padding: 88px 0 96px; }
+.abertura-grade { display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; }
+.abertura h1 {
+  font-size: clamp(38px, 5.4vw, 64px);
+  line-height: 1.02;
+  font-weight: 900;
+  letter-spacing: -.03em;
+  margin: 18px 0 22px;
+}
+.abertura h1 em { font-style: normal; color: var(--amarelo); }
+.abertura p.subtitulo { font-size: 19px; color: var(--texto-suave); max-width: 540px; }
+.abertura-acoes { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+.selos { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 34px; color: var(--texto-suave); font-size: 14px; }
+.selos span::before { content: "✓ "; color: var(--amarelo); font-weight: 800; }
+
+/* Celular com conversa */
+.celular {
+  background: #0d0e10;
+  border: 1px solid var(--linha);
+  border-radius: 34px;
+  padding: 14px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 0 6px #1c1e21;
+  max-width: 360px; margin-inline: auto;
+  transform: rotate(1.5deg);
+}
+.celular-topo {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px 14px; border-bottom: 1px solid #23262a;
+}
+.celular-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--amarelo); color: var(--grafite);
+  display: grid; place-items: center; font-weight: 900; font-size: 14px;
+}
+.celular-topo strong { display: block; font-size: 14px; }
+.celular-topo small { color: #6fcf97; font-size: 12px; }
+.conversa { display: flex; flex-direction: column; gap: 8px; padding: 16px 6px 8px; font-size: 13.5px; }
+.balao { max-width: 84%; padding: 9px 12px; border-radius: 12px; line-height: 1.4; }
+.balao-cliente { align-self: flex-end; background: var(--verde-conversa); border-bottom-right-radius: 4px; }
+.balao-bot { align-self: flex-start; background: #24272b; border-bottom-left-radius: 4px; }
+.balao-pdf {
+  align-self: flex-start; background: #24272b; border-radius: 12px; border-bottom-left-radius: 4px;
+  padding: 10px 12px; display: flex; align-items: center; gap: 10px; max-width: 84%;
+}
+.balao-pdf .icone-pdf {
+  width: 34px; height: 40px; border-radius: 5px; background: #e5483d; color: #fff;
+  display: grid; place-items: center; font-size: 10px; font-weight: 800; flex-shrink: 0;
+}
+.balao-pdf small { color: var(--texto-suave); display: block; font-size: 11.5px; }
+.horario { font-size: 10.5px; color: #7d7f7a; display: block; text-align: right; margin-top: 3px; }
+
+/* Seções */
+section { padding: 96px 0; }
+#recursos { padding-top: 0; }
+.secao-titulo { max-width: 680px; margin-bottom: 52px; }
+.secao-titulo h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.08; font-weight: 900; letter-spacing: -.025em; margin-top: 14px; }
+.secao-titulo p { color: var(--texto-suave); font-size: 18px; margin-top: 16px; }
+
+/* Problema */
+.problema { background: var(--papel); color: var(--tinta); }
+.problema .rotulo { color: #a26f00; }
+.problema .secao-titulo p { color: #55565a; }
+.dores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.dor { border-top: 3px solid var(--tinta); padding-top: 20px; }
+.dor h3 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+.dor p { color: #55565a; }
+
+/* Como funciona */
+.etapas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: etapa; }
+.etapa {
+  background: var(--grafite-claro); border: 1px solid var(--linha); border-radius: var(--raio);
+  padding: 26px 22px; position: relative;
+}
+.etapa::before {
+  counter-increment: etapa; content: "0" counter(etapa);
+  font-family: "JetBrains Mono", monospace; font-weight: 700; color: var(--amarelo);
+  font-size: 14px; display: block; margin-bottom: 18px;
+}
+.etapa h3 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
+.etapa p { color: var(--texto-suave); font-size: 15px; }
+
+/* Recursos */
+.recursos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--linha); border: 1px solid var(--linha); border-radius: var(--raio); overflow: hidden; }
+.recurso { background: var(--grafite); padding: 32px 28px; }
+.recurso-icone {
+  width: 44px; height: 44px; border-radius: 11px; border: 1px solid var(--linha);
+  display: grid; place-items: center; color: var(--amarelo); margin-bottom: 20px;
+}
+.recurso h3 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
+.recurso p { color: var(--texto-suave); font-size: 15px; }
+
+/* Diferenciais */
+.diferenciais-secao { background: var(--grafite-claro); border-block: 1px solid var(--linha); }
+.diferenciais { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 48px; }
+.diferencial { display: grid; grid-template-columns: 56px 1fr; gap: 18px; padding: 24px 0; border-bottom: 1px dashed var(--linha); }
+.diferencial-numero { font-family: "JetBrains Mono", monospace; font-size: 26px; font-weight: 700; color: var(--amarelo); line-height: 1.1; }
+.diferencial h3 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+.diferencial p { color: var(--texto-suave); }
+
+/* Chamada final */
+.chamada {
+  background: var(--amarelo); color: var(--grafite);
+  border-radius: 22px; padding: 64px 56px;
+  display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center;
+}
+.chamada h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.05; font-weight: 900; letter-spacing: -.025em; }
+.chamada p { font-size: 18px; margin-top: 14px; color: #3b3317; }
+.chamada-contato { display: flex; flex-direction: column; gap: 12px; }
+.chamada-contato a {
+  background: var(--grafite); color: var(--texto); text-decoration: none;
+  padding: 16px 20px; border-radius: 12px; font-weight: 700;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.chamada-contato a:hover { background: #000; }
+.chamada-contato small { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--amarelo); display: block; }
+
+/* Rodapé */
+footer { border-top: 1px solid var(--linha); padding: 36px 0 48px; color: var(--texto-suave); font-size: 14px; }
+.rodape { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.rodape a { color: var(--texto-suave); }

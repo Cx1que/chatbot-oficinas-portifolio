@@ -1,0 +1,23 @@
+/* ==========================================================================
+   Responsividade
+   Tablet: até 900px · Celular: até 560px
+   ========================================================================== */
+
+/* Página inicial: tablet */
+@media (max-width: 900px) {
+  .menu a:not(.botao) { display: none; }
+  .abertura { padding: 56px 0 72px; }
+  .abertura-grade, .chamada { grid-template-columns: 1fr; }
+  .celular { transform: none; }
+  .dores { grid-template-columns: 1fr; }
+  .etapas, .diferenciais, .recursos { grid-template-columns: 1fr 1fr; }
+  .chamada { padding: 44px 28px; }
+  section { padding: 72px 0; }
+}
+
+/* Página inicial: celular */
+@media (max-width: 560px) {
+  .etapas, .diferenciais, .recursos { grid-template-columns: 1fr; }
+  .abertura p.subtitulo { font-size: 17px; }
+  .recurso { padding: 26px 22px; }
+}
